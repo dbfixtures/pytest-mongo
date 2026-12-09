@@ -3,6 +3,15 @@ CHANGELOG
 
 .. towncrier release notes start
 
+pytest-mongo 6.0.2 (2026-12-09)
+===============================
+
+Documentation
+-------------
+
+- Document how to connect to a MongoDB server whose address another fixture supplies at runtime, such as a container on a random port. (`#308 <https://github.com/dbfixtures/pytest-mongo/issues/308>`__)
+
+
 pytest-mongo 6.0.1 (2026-11-09)
 ===============================
 
