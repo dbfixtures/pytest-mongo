@@ -58,7 +58,7 @@ dev = [
     "pygments==2.21.0",
     "pymongo==4.20.3",
     "pytest==9.1.1",
-    "pytest-xdist==3.8.0",
+    "pytest-xdist==3.9.0",
     "tbump==6.11.0",
     "towncrier==26.9.0",
 ]
