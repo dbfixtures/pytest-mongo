@@ -44,26 +44,26 @@ jobs:
         mongodb-version: ${{ inputs.mongo }}
     - name: Run test
       id: run_serial_tests
-      uses: fizyk/actions-reuse/.github/actions/uv@e3d6fc46f2626b76e37dca181bc929e2c2c3d7af # v5.12.4
+      uses: fizyk/actions-reuse/.github/actions/uv@9874bff583ee7fb618aa621bf1da1a7d5f848058 # v5.12.5
       with:
         python-version: ${{ matrix.python-version }}
         command: python -m coverage run -m pytest -p no:xdist
         env: '{"COVERAGE_PROCESS_START": ".coveragerc", "COVERAGE_FILE": ".coverage.serial"}'
     - name: Combine and export serial coverage
       if: ${{ always() && (steps.run_serial_tests.conclusion == 'success' || steps.run_serial_tests.conclusion == 'failure') }}
-      uses: fizyk/actions-reuse/.github/actions/coverage-combine-export-uv@e3d6fc46f2626b76e37dca181bc929e2c2c3d7af # v5.12.4
+      uses: fizyk/actions-reuse/.github/actions/coverage-combine-export-uv@9874bff583ee7fb618aa621bf1da1a7d5f848058 # v5.12.5
       with:
         data-file: .coverage.serial
         output-file: coverage.xml
     - name: Run xdist test
       id: run_xdist_tests
-      uses: fizyk/actions-reuse/.github/actions/uv-run@e3d6fc46f2626b76e37dca181bc929e2c2c3d7af # v5.12.4
+      uses: fizyk/actions-reuse/.github/actions/uv-run@9874bff583ee7fb618aa621bf1da1a7d5f848058 # v5.12.5
       with:
         command: python -m coverage run -m pytest -n auto --dist loadgroup --max-worker-restart=0
         env: '{"COVERAGE_PROCESS_START": ".coveragerc", "COVERAGE_FILE": ".coverage.xdist"}'
     - name: Combine and export xdist coverage
       if: ${{ always() && (steps.run_xdist_tests.conclusion == 'success' || steps.run_xdist_tests.conclusion == 'failure') }}
-      uses: fizyk/actions-reuse/.github/actions/coverage-combine-export-uv@e3d6fc46f2626b76e37dca181bc929e2c2c3d7af # v5.12.4
+      uses: fizyk/actions-reuse/.github/actions/coverage-combine-export-uv@9874bff583ee7fb618aa621bf1da1a7d5f848058 # v5.12.5
       with:
         data-file: .coverage.xdist
         output-file: coverage-xdist.xml
